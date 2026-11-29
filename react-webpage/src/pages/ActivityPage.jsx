@@ -43,15 +43,15 @@ function Hero() {
   );
 }
 
-function ActivityCard() {
+function ActivityCard({ href, imageClass, name, meta, price, note }) {
   return (
-    <a className="activity-card" href="/activity/poster-1">
-      <div className="activity-image activity-image-1" aria-hidden="true" />
+    <a className="activity-card" href={href}>
+      <div className={`activity-image ${imageClass}`} aria-hidden="true" />
       <div className="activity-body">
-        <h3 className="activity-name">資優兒童協會兒童朗誦及故事比賽（粵語組）</h3>
-        <p className="activity-meta">日期：2026 年 3 月下旬｜形式：現場比賽｜級別：K2 至小六</p>
-        <p className="activity-price">報名費用 由 HK$220 起</p>
-        <p className="activity-note">以短篇故事及童詩為主題，強調語調、感情投入及眼神交流。</p>
+        <h3 className="activity-name">{name}</h3>
+        <p className="activity-meta">{meta}</p>
+        {price ? <p className="activity-price">{price}</p> : null}
+        <p className="activity-note">{note}</p>
       </div>
     </a>
   );
@@ -71,7 +71,21 @@ function Activities() {
         </header>
 
         <div className="activity-grid">
-          <ActivityCard />
+          <ActivityCard
+            href="/activity/poster-1"
+            imageClass="activity-image-1"
+            name="資優兒童協會兒童朗誦及故事比賽（粵語組）"
+            meta="日期：2026 年 3 月下旬｜形式：現場比賽｜級別：K2 至小六"
+            price="報名費用 由 HK$220 起"
+            note="以短篇故事及童詩為主題，強調語調、感情投入及眼神交流。"
+          />
+          <ActivityCard
+            href="/activity/poster-2"
+            imageClass="activity-image-2"
+            name="英文寫作比賽"
+            meta="日期：2026 年 12 月｜形式：網上提交｜級別：K1 至小六"
+            note="以短篇故事及童詩為主題，選出英文能力出眾的資優兒童。"
+          />
         </div>
       </div>
     </section>

@@ -15,6 +15,8 @@ function App() {
       document.title = "朗誦比賽及活動 | Institution For Gifted Children";
     } else if (path === "/activity/poster-1") {
       document.title = "朗誦比賽海報預覽 | Institution For Gifted Children";
+    } else if (path === "/activity/poster-2") {
+      document.title = "英文寫作比賽海報預覽 | Institution For Gifted Children";
     } else {
       document.title = "資優兒童協會 | Institution For Gifted Children";
     }
@@ -25,7 +27,11 @@ function App() {
   }
 
   if (path === "/activity/poster-1") {
-    return <PosterPage />;
+    return <PosterPage imageSrc="/images/poster_1_final.png" alt="朗誦比賽海報" />;
+  }
+
+  if (path === "/activity/poster-2") {
+    return <PosterPage imageSrc="/images/poster-2.png" alt="英文寫作比賽海報" />;
   }
 
   return <TutorialPage />;

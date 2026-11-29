@@ -24,7 +24,7 @@ const imageStyle = {
   cursor: "pointer",
 };
 
-function PosterPage() {
+function PosterPage({ imageSrc = "/images/poster_1_final.png", alt = "比賽海報" }) {
   useEffect(() => {
     const previousBodyStyle = document.body.getAttribute("style");
 
@@ -41,7 +41,7 @@ function PosterPage() {
 
   return (
     <a href="/activity" style={linkStyle}>
-      <img src="/images/poster_1_final.png" alt="朗誦比賽海報" style={imageStyle} />
+      <img src={imageSrc} alt={alt} style={imageStyle} />
     </a>
   );
 }
